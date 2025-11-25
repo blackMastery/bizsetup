@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+  
+  body {
+    @apply overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero-pattern {
+    background-color: #f8fafc;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(15, 118, 110, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.03) 0%, transparent 50%);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-2 shadow-2xl;
+    box-shadow: 0 25px 50px -12px rgba(15, 118, 110, 0.15);
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .btn-primary:hover {
+    @apply scale-105;
+    box-shadow: 0 20px 40px -12px rgba(15, 118, 110, 0.4);
+  }
+  
+  .feature-icon {
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+  }
+  
+  .checkmark {
+    @apply text-teal-700;
+  }
+  
+  .pricing-card {
+    @apply relative overflow-hidden;
+  }
+  
+  .pricing-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-1.5;
+    background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
+  }
+  
+  .popular-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  }
+}
+
+@layer components {
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+  
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+}
